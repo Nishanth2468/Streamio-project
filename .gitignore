@@ -1,0 +1,9 @@
+# Comments start with #
+
+# Ignore a specific file
+LESSON-0-a-server-that-answers.md
+
+# Ignore an entire folder (use a trailing /)
+.venv/
+.env
+__pycache__
