@@ -2,6 +2,7 @@
 
 # Ignore a specific file
 LESSON-0-a-server-that-answers.md
+LESSON-1-the-manifest.md
 
 # Ignore an entire folder (use a trailing /)
 .venv/
