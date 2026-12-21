@@ -5,6 +5,7 @@ LESSON-0-a-server-that-answers.md
 LESSON-1-the-manifest.md
 LESSON-2-a-row-with-fake-films.md
 LESSON-3-keep-the-key-secret.md
+LESSON-4-ask-tmdb-for-real-films.md
 AGENTS.md
 .env
 .env.example
