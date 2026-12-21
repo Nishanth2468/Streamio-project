@@ -1,5 +1,13 @@
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from dotenv import load_dotenv
+
+load_dotenv()
+
+TMDB_API_KEY = os.getenv("TMDB_API_KEY", "")
+print("TMDB key loaded:", TMDB_API_KEY != "")
 
 app = FastAPI()
 
@@ -16,7 +24,10 @@ def home():
 
 @app.get("/ping")
 def ping():
-    return {"status" : "ok"}
+    if TMDB_API_KEY == "":
+        print("WARNING: TMDB_API_KEY is not set. Rows will be empty until you add it to .env")
+
+    return {"status" : "ok", "tmdb_key_loaded": TMDB_API_KEY != ""}
 
 @app.get("/manifest.json")
 def manifest():

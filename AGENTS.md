@@ -112,8 +112,8 @@ Each lesson is one small problem with an input and output, solved and tested bef
 |---|---|---|
 | 0 | A server that answers: `GET /` returns `{"hello": "Mentalist"}` | Done |
 | 1 | The manifest: `GET /manifest.json` with one row (Latest Telugu - Movie) | Done (plus CORS fix) |
-| 2 | A row with FAKE films: `GET /catalog/{stremio_type}/{catalog_id}.json` returns 3 hand-typed films with real IMDb ids | **Current** |
-| 3 | Keep the TMDB key secret: `.env`, environment variables, config | Next |
+| 2 | A row with FAKE films: `GET /catalog/{stremio_type}/{catalog_id}.json` returns 3 hand-typed films with real IMDb ids | Done |
+| 3 | Keep the TMDB key secret: `.env`, environment variables, config (file: LESSON-3-keep-the-key-secret.md) | **Current** |
 | 4 | Call TMDB with httpx: Telugu films newest first, print raw JSON (async/await, timeouts, errors) | |
 | 5 | Translate TMDB films into Stremio metas, fetch IMDb ids, skip films without one (concurrency) | |
 | 6 | Plug real data into the row | |
@@ -126,7 +126,7 @@ Each lesson is one small problem with an input and output, solved and tested bef
 
 ---
 
-## 7. Current code state (end of Lesson 1)
+## 7. Current code state (end of Lesson 2)
 
 Everything is in one file, `main.py`, at the project root:
 
@@ -141,13 +141,23 @@ Streamio-project/
 `main.py` has:
 - imports: `FastAPI`, `CORSMiddleware`
 - `app = FastAPI()` and `app.add_middleware(CORSMiddleware, ...)`
-- `GET /` returns `{"Hello": "Mentalist"}`
-- `GET /ping` returns `{"Status": "ok"}`
+- `GET /` returns `{"hello": "mentalist"}`
+- `GET /ping` returns `{"status": "ok"}`
 - `GET /manifest.json` returns the manifest with id `com.mentalist.stremio`, version `0.0.1`, `resources: ["catalog"]`, `types: ["movie", "series"]`, `idPrefixes: ["tt"]`, and one catalog: `{"type": "movie", "id": "latest_telugu_movie", "name": "Latest Telugu - Movie"}`
 
-Known small things (not bugs): JSON keys `"Hello"` and `"Status"` are capitalized; lowercase is the usual style.
+- `GET /catalog/{stremio_type}/{catalog_id}.json` (Lesson 2 Version 2, done): guard clause returns `{"metas": []}` unless `catalog_id == "latest_telugu_movie"`, else 3 hand-typed films (RRR tt8178634, Baahubali: The Beginning tt2631186, Pushpa: The Rise tt9389998) with metahub posters.
 
-### Lesson 2 target (what he is writing now)
+`.gitignore` already ignores `.venv/`, `.env`, `__pycache__`, the lesson files and AGENTS.md.
+
+### Lesson 3 target (what he is writing now)
+
+- `import os`, `from dotenv import load_dotenv` (package `python-dotenv`), `load_dotenv()` then `TMDB_API_KEY = os.getenv("TMDB_API_KEY", "")` at the top of main.py.
+- A WARNING print if the key is empty (never print the key).
+- `/ping` returns `{"status": "ok", "tmdb_key_loaded": <bool>}`.
+- `.env` (ignored) holds `TMDB_API_KEY=...`; `.env.example` (committed) holds the name with no value.
+- Version 1 first sets `$env:TMDB_API_KEY` in PowerShell to show why a file is better.
+
+### Lesson 2 (done, for reference)
 
 - Route: `@app.get("/catalog/{stremio_type}/{catalog_id}.json")`, function `catalog(stremio_type: str, catalog_id: str)`.
 - Parameter names avoid `type` and `id` because those shadow Python built-ins.
@@ -162,7 +172,9 @@ Known small things (not bugs): JSON keys `"Hello"` and `"Status"` are capitalize
 
 HTTP request and response, method, path, status codes (200, 404, 422, 500), web server, uvicorn vs FastAPI, ASGI, separation of concerns, route, route handler, decorator (`@app.get`), serialization (dict to JSON), `127.0.0.1` / localhost, ports, `--reload`, virtual environments, PEP 8 spacing, API contract / protocol, the manifest keys, semantic versioning (MAJOR.MINOR.PATCH), trailing commas, CORS and middleware.
 
-Coming in Lesson 2: path parameters, type hints for validation, shadowing built-ins, testing in isolation, response envelope (`{"metas": ...}`), guard clause / early return, graceful degradation, print debugging.
+Learned in Lesson 2: path parameters, type hints for validation, shadowing built-ins, testing in isolation, response envelope (`{"metas": ...}`), guard clause / early return, graceful degradation, print debugging.
+
+Coming in Lesson 3: hardcoded secrets, environment variables, Twelve-Factor config, default values, import time vs call time, import grouping, constants in ALL_CAPS, python-dotenv, health check, secret rotation.
 
 Use these terms freely; introduce new ones with a one-line plain explanation.
 

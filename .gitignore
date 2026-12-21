@@ -4,9 +4,11 @@
 LESSON-0-a-server-that-answers.md
 LESSON-1-the-manifest.md
 LESSON-2-a-row-with-fake-films.md
+LESSON-3-keep-the-key-secret.md
 AGENTS.md
+.env
+.env.example
 
 # Ignore an entire folder (use a trailing /)
 .venv/
-.env
 __pycache__
