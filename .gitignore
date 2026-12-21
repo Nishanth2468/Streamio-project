@@ -3,6 +3,8 @@
 # Ignore a specific file
 LESSON-0-a-server-that-answers.md
 LESSON-1-the-manifest.md
+LESSON-2-a-row-with-fake-films.md
+AGENTS.md
 
 # Ignore an entire folder (use a trailing /)
 .venv/

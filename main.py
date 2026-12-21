@@ -12,11 +12,11 @@ app.add_middleware(
 
 @app.get("/")
 def home():
-    return {"Hello" : "Mentalist"}
+    return {"hello" : "mentalist"}
 
 @app.get("/ping")
 def ping():
-    return {"Status" : "ok"}
+    return {"status" : "ok"}
 
 @app.get("/manifest.json")
 def manifest():
@@ -35,4 +35,32 @@ def manifest():
                 "name": "Latest Telugu - Movie",
             }
         ],
-    } 
+    }
+
+@app.get("/catalog/{stremio_type}/{catalog_id}.json")
+def catalog(stremio_type: str, catalog_id: str):
+    if catalog_id != "latest_telugu_movie":
+        return {"metas": []}
+    
+    return {
+        "metas": [
+            {
+                "id": "tt8178634",
+                "type": "movie",
+                "name": "RRR",
+                "poster": "https://images.metahub.space/poster/medium/tt8178634/img",
+            },
+            {
+                "id": "tt2631186",
+                "type": "movie",
+                "name": "Baahubali: The Beginning",
+                "poster": "https://images.metahub.space/poster/medium/tt2631186/img",
+            },
+            {
+                "id": "tt9389998",
+                "type": "movie",
+                "name": "Pushpa: The Rise",
+                "poster": "https://images.metahub.space/poster/medium/tt9389998/img",
+            },
+        ]
+    }
