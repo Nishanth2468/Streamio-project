@@ -47,12 +47,12 @@ async def debug_tmdb():
     try:
         films = await fetch_latest_telugu()
     except httpx.HTTPError as error:
-        print("TMDB calll failed:", error)
+        print("TMDB call failed:", error)
         return {"ok": False, "films": []}
     
     titles = []
     for film in films:
-        titles.append(film["release_date"] + "|" + film["title"])
+        titles.append(film.get("release_date", "?") + "|" + film["title"])
     return {"ok": True, "count": len(titles), "films": titles}
 
 
@@ -62,9 +62,6 @@ def home():
 
 @server.get("/ping")
 def ping():
-    # if TMDB_API_KEY == "":
-    #     print("WARNING: TMDB_API_KEY is not set. Rows will be empty until you add it to .env")
-
     return {"status" : "ok", "tmdb_key_loaded": TMDB_API_KEY != ""}
 
 @server.get("/manifest.json")
