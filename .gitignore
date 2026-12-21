@@ -8,7 +8,6 @@ LESSON-3-keep-the-key-secret.md
 LESSON-4-ask-tmdb-for-real-films.md
 AGENTS.md
 .env
-.env.example
 
 # Ignore an entire folder (use a trailing /)
 .venv/
