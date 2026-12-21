@@ -9,7 +9,7 @@ import httpx
 load_dotenv()
 
 
-TMDB_API_KEY = os.getenv("TMDB_API_KEY", "").split()
+TMDB_API_KEY = os.getenv("TMDB_API_KEY", "").strip()
 if TMDB_API_KEY == "":
     print("WARNING: TMDB_API_KEY is not set. Rows will be empty until you add it to .env")
 
