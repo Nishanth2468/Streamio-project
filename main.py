@@ -39,7 +39,7 @@ async def fetch_latest_telugu():
         response = await client.get(url, params=params)
     response.raise_for_status()
     data = response.json()
-    return data["results"]
+    return data["results"] 
 
 
 @server.get("/debug/tmdb")
